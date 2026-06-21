@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:3001/api/v1
+      - NODE_ENV=production
+    depends_on:
+      - api
+    networks:
+      - app-network
+
+  # Mock API server (for development)
+  api:
+    image: node:20-alpine
+    working_dir: /app
+    command: npm run api:mock
+    ports:
+      - "3001:3001"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
